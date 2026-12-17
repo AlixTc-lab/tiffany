@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tiffany | 6 años - Reina Roja</title>
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Hoja de estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+
+    <!-- CONTENEDOR DE CORAZONES -->
+    <div id="heart-container"></div>
+
+    <!-- BOTÓN DE MÚSICA -->
+    <button id="music-btn" class="music-button">
+        ♫ 
+    </button>
+
+    <audio id="background-music" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+
+    <!-- HERO -->
+    <header class="hero">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <p class="subtitle">♠ ♥ ♣ ♦</p>
+
+            <h2>¡Estás invitado!</h2>
+
+            <h1>TIFFANY</h1>
+
+            <h2 class="age">6 AÑOS</h2>
+
+            <div class="ornament">♛</div>
+
+            <p class="hero-message">
+                La Reina Roja tiene el honor
+                de invitarte a su maravilloso reino.
+            </p>
+
+            <p class="date">
+                DOMINGO 3 DE ENERO
+            </p>
+
+            <p class="hour">
+                4:00 PM
+            </p>
+
+            <a href="#countdown" class="main-button">
+                ENTRAR AL REINO ♥
+            </a>
+
+        </div>
+
+    </header>
+
+<!-- VIDEO MÁGICO -->
+<section class="video-section">
+
+    <div class="video-container">
+
+        <video autoplay muted loop playsinline>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+</section>
+    <!-- CUENTA REGRESIVA -->
+    <section id="countdown" class="countdown-section">
+
+        <p class="section-subtitle">
+            El tiempo corre...
+        </p>
+
+        <h2>¡No llegues tarde!</h2>
+
+        <p>
+            El reloj del País de las Maravillas
+            ya está contando.
+        </p>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>DÍAS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>HORAS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>MINUTOS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>SEGUNDOS</small>
+            </div>
+
+        </div>
+
+        <p class="countdown-message">
+            El reino te espera... ♥
+        </p>
+
+    </section>
+
+
+    <!-- UBICACIÓN -->
+    <section class="location-section">
+
+        <div class="location-content">
+
+            <p class="section-subtitle">
+                Sigue al Conejo Blanco
+            </p>
+
+            <h2>¿Dónde será la aventura?</h2>
+
+            <div class="location-card">
+
+                <div class="location-icon">♜</div>
+
+                <h3>Salón Wonderland</h3>
+
+                <p>
+                    El lugar donde la magia
+                    y la diversión se encuentran.
+                </p>
+
+                <p class="location-date">
+                    Domingo 3 de enero
+                    <br>
+                    4:00 PM
+                </p>
+
+                <a
+                    href="https://maps.app.goo.gl/mPFpp4HU66P8oVM88"
+                    target="_blank"
+                    class="main-button">
+                    VER UBICACIÓN
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONFIRMACIÓN -->
+    <section class="confirmation-section">
+
+        <p class="section-subtitle">
+            Una invitación real
+        </p>
+
+        <h2>¿Aceptas la invitación?</h2>
+
+        <p>
+            La Reina Roja desea saber
+            si podrá contar con tu presencia.
+        </p>
+
+        <div class="confirmation-card">
+
+            <div class="heart-symbol">♥</div>
+
+            <h3>Confirma tu asistencia</h3>
+
+            <p>
+                Hazle saber a la Reina Roja
+                que asistirás a su celebración.
+            </p>
+
+            
+<a
+  href="https://wa.me/5217299615965?text=Hola%2C%20confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Tiffany.%20%C2%A1Nos%20vemos%20en%20Wonderland!"
+  target="_blank"
+  class="whatsapp-button">
+  ♥ CONFIRMAR ASISTENCIA ♥
+</a>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- MENSAJE FINAL -->
+    <footer class="final-section">
+
+        <div class="final-content">
+
+            <p class="section-subtitle">
+                Todo cuento tiene una historia...
+            </p>
+
+            <h2>Y esta apenas comienza</h2>
+
+            <div class="final-heart">♥</div>
+
+            <p class="final-message">
+                Gracias por formar parte
+                de este día tan especial.
+
+                <br><br>
+
+                La Reina Roja te espera
+                para vivir una aventura inolvidable.
+            </p>
+
+            <h1>¡Nos vemos en Wonderland!</h1>
+
+            <p class="final-name">
+                Con cariño, Tiffany ♥
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

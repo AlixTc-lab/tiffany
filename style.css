@@ -1,0 +1,680 @@
+
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #120b10;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+:root {
+    --red: #a20e29;
+    --dark-red: #650b1b;
+    --gold: #d9b66d;
+    --cream: #fff0d5;
+    --black: #100c12;
+}
+
+
+/* =================================
+   CORAZONES ANIMADOS
+================================= */
+
+#heart-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 20;
+}
+
+.heart {
+    position: absolute;
+    top: -50px;
+    color: #e31b3d;
+    font-size: 20px;
+    opacity: .8;
+    animation: falling linear forwards;
+    text-shadow: 0 0 10px rgba(255,0,50,.5);
+}
+
+@keyframes falling {
+    0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .9;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* =================================
+   BOTÓN DE MÚSICA
+================================= */
+
+
+.music-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+
+    background: linear-gradient(135deg, #a20e29, #650b1b);
+    color: white;
+
+    border: 2px solid #d9b66d;
+    padding: 14px 20px;
+    border-radius: 50px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,.5);
+
+    transition: .3s;
+}
+
+.music-button:hover {
+    background: #d9b66d;
+    color: #650b1b;
+    transform: scale(1.08);
+}
+
+
+/* =================================
+   HERO PRINCIPAL
+================================= */
+
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(10, 5, 12, .42),
+            rgba(30, 0, 12, .72)
+        ),
+        url("img/castillo.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 100px 20px;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 20%,
+            rgba(0,0,0,.55) 100%
+        );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+    animation: appear 2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.subtitle {
+    font-size: 25px;
+    color: var(--gold);
+    letter-spacing: 10px;
+    margin-bottom: 20px;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--cream);
+}
+
+.hero h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(55px, 12vw, 105px);
+    color: #e51e40;
+    text-shadow:
+        3px 3px 0 #520817,
+        0 0 25px rgba(255,0,50,.7);
+    margin: 15px 0;
+}
+
+.hero .age {
+    font-size: 45px;
+    color: var(--gold);
+    letter-spacing: 8px;
+}
+
+.ornament {
+    color: var(--gold);
+    font-size: 55px;
+    margin: 15px;
+}
+
+.hero-message {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--cream);
+    margin: 20px auto;
+    line-height: 1.8;
+}
+
+.date {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+.hour {
+    font-size: 28px;
+    color: white;
+    margin: 10px;
+}
+
+
+/* =================================
+   BOTONES
+================================= */
+
+.main-button,
+.whatsapp-button {
+    display: inline-block;
+    text-decoration: none;
+    background: linear-gradient(
+        135deg,
+        #c91b3d,
+        #780b20
+    );
+    color: white;
+    padding: 15px 30px;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-top: 25px;
+    transition: .4s;
+    box-shadow: 0 5px 20px rgba(0,0,0,.4);
+}
+
+.main-button:hover,
+.whatsapp-button:hover {
+    background: var(--gold);
+    color: #310711;
+    transform: translateY(-5px);
+}
+
+
+/* =================================
+   CUENTA REGRESIVA
+================================= */
+
+.countdown-section {
+    min-height: 65vh;
+    padding: 100px 20px;
+    text-align: center;
+
+    background:
+        linear-gradient(rgba(12,5,12,.82),rgba(12,5,12,.9)),
+        url("img/laberinto.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.section-subtitle {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+}
+
+.countdown-section h2,
+.location-section h2,
+.confirmation-section h2,
+.final-section h2 {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold);
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 20px 0;
+}
+
+.countdown-section > p:not(.section-subtitle) {
+    line-height: 1.8;
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 45px auto;
+}
+
+.time-box {
+    background: rgba(120, 10, 35, .85);
+    border: 1px solid var(--gold);
+    border-radius: 15px;
+    padding: 20px 15px;
+    min-width: 105px;
+    box-shadow: 0 0 20px rgba(200,0,40,.3);
+}
+
+.time-box span {
+    display: block;
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 35px;
+    color: white;
+}
+
+.time-box small {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.countdown-message {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: #fff0d5;
+}
+
+
+/* =================================
+   UBICACIÓN
+================================= */
+
+.location-section {
+    padding: 110px 20px;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(12,5,12,.82),
+            rgba(12,5,12,.90)
+        ),
+        url("img/laberinto.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.location-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+
+.location-card {
+    margin: 40px auto 0;
+    padding: 45px 25px;
+    max-width: 520px;
+
+    background:
+        linear-gradient(
+            rgba(20, 5, 15, 0.65),
+            rgba(20, 5, 15, 0.65)
+        ),
+        url("img/prueba.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 2px solid var(--gold);
+    border-radius: 25px;
+
+    box-shadow: 0 0 35px rgba(180,0,40,.3);
+}
+
+
+.location-icon {
+    font-size: 65px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.location-card h3 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 27px;
+    color: #f0c66c;
+    margin-bottom: 20px;
+}
+
+.location-card p {
+    line-height: 1.8;
+    color: var(--cream);
+}
+
+.location-date {
+    margin-top: 25px;
+    font-weight: bold;
+}
+
+
+/* =================================
+   CONFIRMACIÓN
+================================= */
+
+.confirmation-section {
+    padding: 110px 20px;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(12,5,12,.82),
+            rgba(12,5,12,.90)
+        ),
+        url("img/laberinto.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+.confirmation-section > p:not(.section-subtitle) {
+    line-height: 1.8;
+}
+
+
+.confirmation-card {
+    max-width: 550px;
+    margin: 40px auto;
+    padding: 45px 25px;
+
+    background:
+        linear-gradient(
+            rgba(20, 5, 15, 0.65),
+            rgba(20, 5, 15, 0.65)
+        ),
+        url("img/prueba.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid var(--gold);
+    border-radius: 25px;
+
+    box-shadow: 0 0 30px rgba(255,0,50,.25);
+}
+
+
+.heart-symbol {
+    color: #ff3658;
+    font-size: 70px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.confirmation-card h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 27px;
+    margin: 15px;
+}
+
+.confirmation-card p {
+    line-height: 1.8;
+    color: var(--cream);
+}
+
+.whatsapp-button {
+    background: #168b50;
+    border-color: #8be0aa;
+}
+
+
+/* =================================
+   MENSAJE FINAL
+================================= */
+
+.final-section {
+    min-height: 100vh;
+    padding: 100px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(12,5,12,.78),
+            rgba(12,5,12,.90)
+        ),
+        url("img/laberinto.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+.final-content {
+    max-width: 750px;
+    padding: 35px;
+
+    background:
+        linear-gradient(
+            rgba(20, 5, 15, 0.80),
+            rgba(20, 5, 15, 0.80)
+        ),
+        url("img/prueba.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 1px solid rgba(220,180,100,.6);
+    border-radius: 25px;
+
+    backdrop-filter: blur(4px);
+
+    box-shadow: 0 0 30px rgba(180,0,40,.3);
+}
+
+
+.final-heart {
+    font-size: 90px;
+    color: #ec2449;
+    margin: 25px;
+    text-shadow: 0 0 25px red;
+}
+
+.final-message {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    line-height: 1.9;
+    color: var(--cream);
+}
+
+.final-section h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(25px, 5vw, 40px);
+    color: #ed2948;
+    margin: 30px 0;
+    text-shadow: 0 0 15px #000;
+}
+
+.final-name {
+    color: var(--gold);
+    font-size: 19px;
+}
+
+
+/* =================================
+   RESPONSIVE PARA CELULARES
+================================= */
+
+@media (max-width: 600px) {
+
+    .hero {
+        min-height: 100svh;
+        padding: 100px 15px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    .hero .age {
+        font-size: 35px;
+    }
+
+    .hero-message {
+        font-size: 17px;
+    }
+
+    .subtitle {
+        font-size: 18px;
+        letter-spacing: 6px;
+    }
+
+    .countdown {
+        gap: 10px;
+    }
+
+    .time-box {
+        min-width: 72px;
+        padding: 15px 10px;
+    }
+
+    .time-box span {
+        font-size: 25px;
+    }
+
+    .time-box small {
+        font-size: 9px;
+    }
+
+    .music-button {
+        top: 10px;
+        right: 10px;
+        font-size: 11px;
+        padding: 10px 13px;
+    }
+
+    .final-content {
+        padding: 25px 15px;
+    }
+
+    .final-message {
+        font-size: 17px;
+    }
+}
+
+
+/* =================================
+   ANIMACIÓN SUAVE
+================================= */
+
+section {
+    position: relative;
+}
+
+::selection {
+    background: #a20e29;
+    color: white;
+}
+
+
+/* VIDEO WONDERLAND */
+
+.video-section {
+    width: 100%;
+    padding: 50px 20px;
+
+    background:
+        linear-gradient(
+            rgba(12,5,12,.82),
+            rgba(12,5,12,.90)
+        ),
+        url("img/laberinto.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-container {
+    width: 100%;
+    max-width: 850px;
+
+    border: 2px solid var(--gold);
+    border-radius: 25px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 30px rgba(200,0,40,.4),
+        0 0 15px rgba(220,180,100,.3);
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
